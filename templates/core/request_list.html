@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Blood requests</h3>
+    <a href="{% url 'request_add' %}" class="btn btn-primary btn-sm">Post request</a>
+</div>
+<div class="card">
+    <table class="table mb-0 align-middle">
+        <thead><tr><th>Blood type</th><th>Patient</th><th>Hospital</th><th>Urgency</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        {% for r in requests %}
+            <tr>
+                <td>{{ r.blood_type_needed }}</td>
+                <td>{{ r.patient_name }}</td>
+                <td>{{ r.hospital }}</td>
+                <td class="text-capitalize">{{ r.urgency }}</td>
+                <td class="text-capitalize">{{ r.status }}</td>
+                <td class="text-end">
+                    <a href="{% url 'notify_donors' r.id %}" class="btn btn-sm btn-outline-danger">Notify matching donors</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6" class="text-muted text-center py-3">No requests yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
